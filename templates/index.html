@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 py-20 text-center">
+    <h1 class="text-6xl font-extrabold text-slate-900 mb-6">Clean City, <span class="text-blue-600">Smart Living.</span></h1>
+    <p class="text-xl text-slate-500 max-w-2xl mx-auto mb-10">AI-driven civic reporting with instant GPS verification and real-time tracking.</p>
+    <div class="flex justify-center gap-4">
+        <a href="/report" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-blue-200 transition hover:bg-blue-700">Report an Issue</a>
+        <a href="/map" class="bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-bold transition hover:bg-slate-50">Public Map</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mt-20">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div class="text-3xl mb-2">✅</div>
+            <p class="text-2xl font-bold">1,200+</p>
+            <p class="text-slate-500">Fixed</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div class="text-3xl mb-2">📍</div>
+            <p class="text-2xl font-bold">Live</p>
+            <p class="text-slate-500">GPS Verification</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <div class="text-3xl mb-2">🤖</div>
+            <p class="text-2xl font-bold">AI</p>
+            <p class="text-slate-500">Auto-Categorization</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

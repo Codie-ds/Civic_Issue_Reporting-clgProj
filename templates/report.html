@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-extrabold text-slate-900 mb-4">Report <span class="text-blue-600">an Issue</span></h1>
+        <p class="text-slate-500 text-lg max-w-2xl mx-auto font-medium">Help make your community better by reporting civic issues. Your voice matters and drives positive change.</p>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-blue-50 border border-slate-100 p-8 md:p-12">
+        <div class="flex items-center gap-3 mb-8 pb-4 border-b border-slate-50">
+            <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">ℹ️</div>
+            <h2 class="text-xl font-bold text-slate-800">Issue Report Form</h2>
+        </div>
+
+        <form id="issueForm" class="space-y-8">
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Issue Category *</label>
+                <select required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none text-slate-600">
+                    <option value="" disabled selected>Select the type of issue</option>
+                    <option>Pothole / Road Repair</option>
+                    <option>Street Light Malfunction</option>
+                    <option>Waste / Illegal Dumping</option>
+                    <option>Water Leakage</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Live Photo & Location *</label>
+                <div id="camera-container" class="relative group overflow-hidden rounded-3xl bg-slate-900 aspect-video border-2 border-slate-200 shadow-inner">
+                    <video id="video" class="w-full h-full object-cover" autoplay playsinline></video>
+                    <canvas id="canvas" class="hidden"></canvas>
+                    <img id="photo-preview" class="hidden w-full h-full object-cover">
+                    
+                    <div id="gps-indicator" class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md text-slate-900 px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-3 shadow-lg">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                        <span id="location-text" class="font-mono">Waiting for GPS...</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-4">
+                    <button type="button" id="start-camera" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-4 rounded-2xl transition-all">Enable Camera</button>
+                    <button type="button" id="capture-photo" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl transition-all hidden shadow-lg shadow-blue-200">📸 Capture Photo</button>
+                    <button type="button" id="retake-photo" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-4 rounded-2xl transition-all hidden">Retake</button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Location *</label>
+                <div class="relative">
+                    <input type="text" id="location-input" placeholder="Enter address or coordinates" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    <span class="absolute right-5 top-1/2 -translate-y-1/2 text-xl">📍</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Description</label>
+                <textarea rows="4" placeholder="Describe the issue in detail..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Voice Description (Optional)</label>
+                <div class="relative">
+                    <input type="text" readonly placeholder="Tap to record voice description" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none text-slate-400 cursor-not-allowed">
+                    <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white border border-slate-200 p-2 rounded-xl hover:bg-slate-50 transition-all">
+                        🎤 Tap to record
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3 tracking-wide">Priority Level</label>
+                <select class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none text-slate-600">
+                    <option>Low - Minor issue</option>
+                    <option selected>Medium - Moderate issue</option>
+                    <option>High - Severe issue</option>
+                </select>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-2xl shadow-xl shadow-blue-200 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                🚀 Submit Report
+            </button>
+        </form>
+
+        <div class="mt-12 pt-8 border-t border-slate-50">
+            <h3 class="font-bold text-blue-600 mb-4">What happens next?</h3>
+            <ul class="space-y-3 text-sm text-slate-500 font-medium">
+                <li class="flex items-center gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    You'll receive a tracking ID to monitor your report status
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Local authorities will be notified within 24 hours
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Updates will be sent via notifications (if enabled)
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Earn civic coins once the issue is resolved
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

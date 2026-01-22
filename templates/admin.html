@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex items-center gap-4 mb-8">
+        <div class="p-3 bg-blue-600 text-white rounded-2xl shadow-lg shadow-blue-100">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+        </div>
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Government Dashboard</h1>
+            <p class="text-slate-500 font-medium">Manage and track civic issue reports</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total Reports</p>
+                    <p class="text-3xl font-bold text-slate-900 mt-1">156</p>
+                    <p class="text-emerald-600 text-xs mt-1 font-bold">+12% from last month</p>
+                </div>
+                <div class="p-2 bg-blue-50 text-blue-600 rounded-lg text-xl">📊</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Pending Review</p>
+                    <p class="text-3xl font-bold text-slate-900 mt-1">23</p>
+                    <p class="text-rose-600 text-xs mt-1 font-bold">-5% from last month</p>
+                </div>
+                <div class="p-2 bg-amber-50 text-amber-600 rounded-lg text-xl">🕒</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">In Progress</p>
+                    <p class="text-3xl font-bold text-slate-900 mt-1">67</p>
+                    <p class="text-emerald-600 text-xs mt-1 font-bold">+8% from last month</p>
+                </div>
+                <div class="p-2 bg-orange-50 text-orange-600 rounded-lg text-xl">⚠️</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Resolved</p>
+                    <p class="text-3xl font-bold text-slate-900 mt-1">66</p>
+                    <p class="text-emerald-600 text-xs mt-1 font-bold">+15% from last month</p>
+                </div>
+                <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-xl">✅</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex border-b border-slate-200 mb-8 gap-8">
+        <button class="pb-4 text-sm font-bold border-b-2 border-blue-600 text-blue-600">Reports Management</button>
+        <button class="pb-4 text-sm font-bold text-slate-400 hover:text-slate-600 transition">Analytics</button>
+        <button class="pb-4 text-sm font-bold text-slate-400 hover:text-slate-600 transition">Departments</button>
+    </div>
+
+    <div class="bg-white p-6 rounded-[2rem] border border-slate-200 mb-8 shadow-sm">
+        <div class="flex items-center gap-2 mb-4">
+            <span class="text-blue-600">🔍</span>
+            <h3 class="font-bold text-slate-800 text-lg">Filters & Search</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+            <input type="text" placeholder="Search by ID, location, or type..." class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition">
+            <select class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option>All Categories</option>
+            </select>
+            <select class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option>All Status</option>
+            </select>
+            <button class="bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                📥 Export Data
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2rem] border border-slate-200 shadow-xl overflow-hidden">
+        <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center">
+            <h3 class="text-xl font-bold text-slate-800">Reports Overview</h3>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Showing 4 of 4 reports</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50/50 text-slate-400 text-xs font-bold uppercase tracking-widest">
+                    <tr>
+                        <th class="px-8 py-4">Report ID</th>
+                        <th class="px-8 py-4">Type</th>
+                        <th class="px-8 py-4">Location</th>
+                        <th class="px-8 py-4">Status</th>
+                        <th class="px-8 py-4">Priority</th>
+                        <th class="px-8 py-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50 transition group">
+                        <td class="px-8 py-5 font-bold text-slate-900">CR-2024-001</td>
+                        <td class="px-8 py-5 text-slate-600">Pothole</td>
+                        <td class="px-8 py-5 text-slate-500 text-sm">Main Street & Oak Avenue</td>
+                        <td class="px-8 py-5">
+                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase">In Progress</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase">High</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <div class="flex gap-2">
+                                <button class="text-slate-400 hover:text-blue-600 font-bold text-sm px-2 transition">View</button>
+                                <button class="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-700 transition shadow-md shadow-blue-100">Update</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-8 py-5 font-bold text-slate-900">CR-2024-002</td>
+                        <td class="px-8 py-5 text-slate-600">Streetlight</td>
+                        <td class="px-8 py-5 text-slate-500 text-sm">Pine Street & 2nd Ave</td>
+                        <td class="px-8 py-5">
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase">Resolved</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase">Medium</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <div class="flex gap-2">
+                                <button class="text-slate-400 hover:text-blue-600 font-bold text-sm px-2 transition">View</button>
+                                <button class="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-700 transition shadow-md shadow-blue-100">Update</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

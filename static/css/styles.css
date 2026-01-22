@@ -1,0 +1,42 @@
+/* Custom Global Smoothness */
+body {
+    @apply transition-colors duration-300;
+}
+
+/* THE MAP FIX - Forces map to occupy the container */
+#map {
+    height: 650px !important;
+    width: 100% !important;
+    z-index: 10 !important;
+}
+
+/* Dark Mode Map Filter */
+.dark .leaflet-tile {
+    filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3);
+}
+
+.dark .leaflet-container {
+    background: #0b0f1a !important;
+}
+
+/* Leaflet Popup Fix for Dark Mode */
+.dark .leaflet-popup-content-wrapper {
+    @apply bg-slate-900 text-white rounded-2xl shadow-2xl;
+}
+.dark .leaflet-popup-tip {
+    @apply bg-slate-900;
+}
+
+/* Camera UI */
+#video, #photo-preview {
+    @apply bg-slate-900 rounded-[2rem] border-2 border-slate-200 dark:border-slate-800;
+}
+
+.aspect-video {
+    aspect-ratio: 16 / 9;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-blue-600; }
